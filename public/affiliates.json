@@ -1,0 +1,35 @@
+{
+  "disclosure": "Some links on VISA WORLD are affiliate links. We may earn a small commission at no extra cost to you. Prices and availability are set by the provider.",
+  "items": [
+    {
+      "id": "esim",
+      "enabled": true,
+      "icon": "📶",
+      "label": "Stay Connected",
+      "title": "eSIM — instant mobile data abroad",
+      "description": "Get instant mobile data abroad — no roaming fees, no physical SIM.",
+      "cta": "Get an eSIM",
+      "url": "#"
+    },
+    {
+      "id": "insurance",
+      "enabled": true,
+      "icon": "🛡️",
+      "label": "Travel Insurance",
+      "title": "Visa-compliant medical & trip coverage",
+      "description": "Medical, cancellation and baggage cover that satisfies visa checks.",
+      "cta": "Compare plans",
+      "url": "#"
+    },
+    {
+      "id": "flights",
+      "enabled": true,
+      "icon": "✈️",
+      "label": "Flights & Stays",
+      "title": "Compare flight deals and flexible hotels",
+      "description": "Search flight deals and free-cancellation hotels for your destination.",
+      "cta": "Search deals",
+      "url": "#"
+    }
+  ]
+}

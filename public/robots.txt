@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tryingdev007.github.io/visaa/sitemap.xml

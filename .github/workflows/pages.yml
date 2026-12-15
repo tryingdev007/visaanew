@@ -1,0 +1,48 @@
+# VISA WORLD — static deploy to GitHub Pages (no backend, no database).
+# Every push to main regenerates the SEO passport pages, sitemap and
+# robots.txt, then publishes the contents of /public to GitHub Pages.
+#
+# Before enabling: Settings → Pages → Build and deployment → Source: GitHub Actions.
+# Set your real URL in public/site.json ("siteUrl") so sitemap.xml,
+# robots.txt and canonical tags use the correct absolute URLs.
+name: Deploy VISA WORLD to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Generate public/passport/*.html, passports.html, sitemap.xml, robots.txt
+      - name: Generate static SEO pages
+        run: node scripts/build-static.mjs
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

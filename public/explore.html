@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search and filter visa requirements for every destination covered by VISA WORLD.">
+  <meta name="theme-color" content="#04060d">
+  <title>Explore All Destinations & Visa Requirements — VISA WORLD</title>
+  <meta name="description" content="Search and filter visa requirements for all 198 destinations for any passport. Filter by visa-free, visa on arrival, eVisa, eTA or visa required, and export the results to CSV.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VISA WORLD">
+  <meta property="og:title" content="Explore All Destinations & Visa Requirements — VISA WORLD">
+  <meta property="og:description" content="Filter every destination by visa status for your passport and export the full rule list.">
+  <meta property="og:url" content="">
+  <meta property="og:image" content="">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Explore All Destinations — VISA WORLD">
+  <meta name="twitter:description" content="Search visa requirements for 198 destinations with status and region filters.">
+  <script>window.VW_BASE = /\/passport\//.test(location.pathname) ? ".." : ".";</script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-head">
+      <p class="eyebrow">Destination intelligence</p>
+      <h1>Explore the world</h1>
+      <p>Search every destination in the visa database. Results always reflect the passport selected above — change it and the entire list updates.</p>
+    </header>
+
+    <section class="filters glass" aria-label="Destination filters">
+      <div class="field search-field"><label class="field-label" for="exploreSearch">Search</label><input id="exploreSearch" type="search" placeholder="Country name or ISO code…" autocomplete="off"></div>
+      <div class="field"><label class="field-label" for="statusFilter">Visa status</label><select id="statusFilter"><option value="all">All statuses</option></select></div>
+      <div class="field"><label class="field-label" for="regionFilter">Region</label><select id="regionFilter"><option value="all">All regions</option></select></div>
+      <div class="field"><label class="field-label" for="sortBy">Sort by</label><select id="sortBy"><option value="name">Country name</option><option value="status">Visa status</option><option value="stay">Longest stay</option><option value="region">Region</option></select></div>
+      <div class="field" style="flex:0;min-width:auto;display:flex;align-items:flex-end"><button class="btn btn-ghost" id="exportCsv" style="height:43px">Export CSV</button></div>
+    </section>
+
+    <div class="result-meta"><span id="resultCount">Loading destinations…</span><span id="exploreSource"></span></div>
+    <section class="table-card glass">
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Destination</th><th>Region</th><th>Visa requirement</th><th>Maximum stay</th><th>Verification</th></tr></thead>
+          <tbody id="exploreBody"><tr><td colspan="5"><div class="empty-state">Loading visa rules…</div></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <p class="microcopy" style="margin:14px 3px 60px">Visa-free day counts are reproduced from the source dataset. “Not independently verified” means the rule has not been checked by VISA WORLD against an official government source. Always verify before travel.</p>
+  </main>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/affiliates.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/explore.js"></script>
+</body>
+</html>
